@@ -12,6 +12,19 @@
  * - Animaciones sutiles de scroll reveal
  */
 
+/** Scroll suave con Lenis, sincronizado con GSAP ScrollTrigger */
+function initSmoothScroll() {
+  if (typeof Lenis === "undefined" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const lenis = new Lenis({ anchors: true });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+  // Respetar el bloqueo de scroll del menú móvil y del lightbox (clase no-scroll en body)
+  new MutationObserver(() => {
+    document.body.classList.contains("no-scroll") ? lenis.stop() : lenis.start();
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initBusinessConfig();
   initNavigation();
@@ -21,7 +34,33 @@ document.addEventListener("DOMContentLoaded", () => {
   initReservationForm();
   initScrollAnimations();
   initDateConstraints();
+  initSmoothScroll();
+
+  // Re-renderizar contenido dinámico cuando cambie el idioma (se registra antes de initI18n
+  // para que también se aplique el idioma guardado al cargar la página)
+  window.addEventListener("cupal:idioma-cambiado", () => {
+    initBusinessConfig(); // enlace de WhatsApp con el texto en el idioma activo
+    initMenu();
+    initTourism();
+    const feedback = document.getElementById("reservation-feedback");
+    if (feedback) feedback.style.display = "none"; // el aviso quedaría en el idioma anterior
+  });
+
+  // Inicializar multidioma
+  if (typeof initI18n === "function") {
+    initI18n();
+  }
 });
+
+// Traducción con texto de respaldo si i18n.js no está cargado o la clave no existe
+function t(clave, respaldo) {
+  return (typeof traducir === "function" && typeof claveExiste === "function" && claveExiste(clave)) ? traducir(clave) : respaldo;
+}
+
+// Campo de datos traducido (ej: descripcion_en); respaldo: texto en español
+function tCampo(item, campo) {
+  return typeof campoTraducido === "function" ? campoTraducido(item, campo) : item[campo];
+}
 
 /* ==========================================================================
    1. SINCRONIZACIÓN DE DATOS DEL NEGOCIO (CONFIG.JS)
@@ -46,7 +85,7 @@ function initBusinessConfig() {
   });
 
   // Enlaces de WhatsApp directo
-  const defaultWaUrl = `https://wa.me/${CUPAL_CONFIG.whatsappNumero}?text=${encodeURIComponent(CUPAL_CONFIG.whatsappTextoDefault)}`;
+  const defaultWaUrl = `https://wa.me/${CUPAL_CONFIG.whatsappNumero}?text=${encodeURIComponent(t("wa.default", CUPAL_CONFIG.whatsappTextoDefault))}`;
   document.querySelectorAll("[data-config-href='whatsappUrl']").forEach(el => {
     el.href = defaultWaUrl;
   });
@@ -90,8 +129,14 @@ function initNavigation() {
     } else {
       navbar.classList.remove("scrolled");
     }
-    highlightActiveSection();
   }, { passive: true });
+
+  // Marcar la pestaña de la página actual (también con URLs sin .html, como las sirve Netlify)
+  const paginaActual = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+  document.querySelectorAll("#navbar-menu .nav-link").forEach(link => {
+    const destino = (link.getAttribute("href") || "").replace(/\.html$/, "");
+    link.classList.toggle("active", destino === paginaActual);
+  });
 
   // Toggle menú móvil
   if (mobileToggle && navMenu) {
@@ -123,27 +168,6 @@ function initNavigation() {
       }
     });
   }
-
-  // Resaltar sección activa al navegar
-  function highlightActiveSection() {
-    const sections = document.querySelectorAll("section[id]");
-    const scrollY = window.pageYOffset;
-
-    sections.forEach(current => {
-      const sectionHeight = current.offsetHeight;
-      const sectionTop = current.offsetTop - 120;
-      const sectionId = current.getAttribute("id");
-      const correspondingLink = document.querySelector(`.nav-link[href*="${sectionId}"]`);
-
-      if (correspondingLink) {
-        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-          correspondingLink.classList.add("active");
-        } else {
-          correspondingLink.classList.remove("active");
-        }
-      }
-    });
-  }
 }
 
 /* ==========================================================================
@@ -154,23 +178,23 @@ function initMenu() {
   if (!menuGrid || typeof BEST_SELLERS === "undefined") return;
 
   menuGrid.innerHTML = BEST_SELLERS.map(item => `
-    <article class="menu-card reveal ${item.imagen ? "" : "menu-card--no-img"}">
-      ${item.imagen ? `
+    <article class="menu-card reveal">
       <div class="menu-card-img-wrap">
+        <div class="menu-card-img-missing"><i class="fas fa-camera"></i><span>${t("menu.faltaimagen", "Falta imagen")}</span></div>
+        ${item.imagen ? `
         <img
           src="${item.imagen}"
-          alt="${item.nombre}"
+          alt="${tCampo(item, "nombre")}"
           loading="lazy"
           class="menu-card-img"
-          onerror="this.closest('.menu-card-img-wrap').remove()"
-        />
+          onerror="this.remove()"
+        />` : ""}
       </div>
-      ` : ""}
       <div class="menu-card-body">
         <div class="menu-card-header">
-          <h3 class="menu-card-title">${item.nombre}</h3>
+          <h3 class="menu-card-title">${tCampo(item, "nombre")}</h3>
         </div>
-        ${item.descripcion ? `<p class="menu-card-desc">${item.descripcion}</p>` : ""}
+        ${item.descripcion ? `<p class="menu-card-desc">${tCampo(item, "descripcion")}</p>` : ""}
       </div>
     </article>
   `).join("");
@@ -342,25 +366,25 @@ function initTourism() {
       ? `https://wa.me/${encodeURIComponent(item.whatsapp)}`
       : "";
 
-    const actions = [
-      waLink
-        ? `<a href="${waLink}" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Contactar</a>`
-        : "",
-      item.web
-        ? `<a href="${escapeHtml(item.web)}" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> Ver más</a>`
-        : ""
-    ].join("");
+    // Con web, toda la tarjeta es el enlace: el "Ver más" es solo visual y WhatsApp se omite (no se anidan enlaces)
+    const actions = item.web
+      ? `<span class="btn btn-outline btn-sm"><i class="fas fa-arrow-up-right-from-square"></i> ${t("tourism.vermas", "Ver más")}</span>`
+      : waLink
+        ? `<a href="${waLink}" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> ${t("tourism.contactar", "Contactar")}</a>`
+        : "";
+    const tag = item.web ? "a" : "article";
+    const linkAttrs = item.web ? ` href="${escapeHtml(item.web)}" target="_blank" rel="noopener noreferrer"` : "";
 
     return `
-      <article class="tourism-card reveal">
+      <${tag} class="tourism-card reveal"${linkAttrs}>
         ${item.imagen ? `<img src="${escapeHtml(item.imagen)}" alt="${escapeHtml(item.nombre)}" loading="lazy" class="tourism-card-img" onerror="this.remove()" />` : ""}
         <div class="tourism-card-icon"><i class="${escapeHtml(item.icono || "fas fa-location-dot")}"></i></div>
-        ${item.etiqueta ? `<span class="tourism-card-tag">${escapeHtml(item.etiqueta)}</span>` : ""}
-        <h4>${escapeHtml(item.nombre)}</h4>
-        ${item.descripcion ? `<p>${escapeHtml(item.descripcion)}</p>` : ""}
-        ${item.dato ? `<span class="tourism-meta"><i class="${escapeHtml(item.datoIcono || "fas fa-circle-info")}"></i> ${escapeHtml(item.dato)}</span>` : ""}
+        ${item.etiqueta ? `<span class="tourism-card-tag">${escapeHtml(tCampo(item, "etiqueta"))}</span>` : ""}
+        <h4>${escapeHtml(tCampo(item, "nombre"))}</h4>
+        ${item.descripcion ? `<p>${escapeHtml(tCampo(item, "descripcion"))}</p>` : ""}
+        ${item.dato ? `<span class="tourism-meta"><i class="${escapeHtml(item.datoIcono || "fas fa-circle-info")}"></i> ${escapeHtml(tCampo(item, "dato"))}</span>` : ""}
         ${actions}
-      </article>`;
+      </${tag}>`;
   };
 
   const fill = (id, data) => {
@@ -369,8 +393,15 @@ function initTourism() {
     el.innerHTML = data.map(renderCard).join("");
   };
 
-  fill("turismo-atractivos", typeof TURISMO_ATRACTIVOS !== "undefined" ? TURISMO_ATRACTIVOS : []);
-  fill("turismo-alojamientos", typeof TURISMO_ALOJAMIENTOS !== "undefined" ? TURISMO_ALOJAMIENTOS : []);
+  // Cada sección tiene su propio grid interno
+  const atractivosEl = document.querySelector("#turismo-atractivos .tourism-grid");
+  const alojamientosEl = document.querySelector("#turismo-alojamientos .tourism-grid");
+
+  if (atractivosEl) atractivosEl.innerHTML = (Array.isArray(TURISMO_ATRACTIVOS) ? TURISMO_ATRACTIVOS : []).map(renderCard).join("");
+  if (alojamientosEl) alojamientosEl.innerHTML = (Array.isArray(TURISMO_ALOJAMIENTOS) ? TURISMO_ALOJAMIENTOS : []).map(renderCard).join("");
+
+  // Al re-renderizar (cambio de idioma) las tarjetas nuevas deben volver a revelarse
+  initCardReveals();
 }
 
 /* ==========================================================================
@@ -387,13 +418,16 @@ function initReservationForm() {
 
     const nombre = document.getElementById("res-nombre")?.value.trim();
     const telefono = document.getElementById("res-telefono")?.value.trim();
-    const personas = document.getElementById("res-personas")?.value;
+    const personasSel = document.getElementById("res-personas");
+    const horaSel = document.getElementById("res-hora");
+    // Texto visible de la opción (traducido) para el mensaje; el value queda en español
+    const personas = personasSel?.value ? personasSel.options[personasSel.selectedIndex].text : "";
     const fecha = document.getElementById("res-fecha")?.value;
-    const hora = document.getElementById("res-hora")?.value;
-    const mensaje = document.getElementById("res-mensaje")?.value.trim() || "Sin observaciones adicionales";
+    const hora = horaSel?.value ? horaSel.options[horaSel.selectedIndex].text : "";
+    const mensaje = document.getElementById("res-mensaje")?.value.trim() || t("wa.sinobs", "Sin observaciones adicionales");
 
     if (!nombre || !telefono || !personas || !fecha || !hora) {
-      showFeedback("Por favor completa los campos obligatorios del formulario.", "error");
+      showFeedback(t("form.error", "Por favor completa los campos obligatorios del formulario."), "error");
       return;
     }
 
@@ -403,17 +437,17 @@ function initReservationForm() {
 
     // Crear mensaje estructurado y profesional
     const textoWhatsApp = 
-      `¡Hola equipo de CUPAL!\n\n` +
-      `Quisiera consultar disponibilidad de mesa para una reserva:\n` +
+      `${t("wa.saludo", "¡Hola equipo de CUPAL!")}\n\n` +
+      `${t("wa.intro", "Quisiera consultar disponibilidad de mesa para una reserva:")}\n` +
       `──────────────────────────\n` +
-      `👤 Nombre: ${nombre}\n` +
-      `👥 Personas: ${personas}\n` +
-      `📅 Fecha: ${fechaFormateada}\n` +
-      `⏰ Hora preferida: ${hora}\n` +
-      `📱 Teléfono de contacto: ${telefono}\n` +
-      `💬 Mensaje: ${mensaje}\n` +
+      `👤 ${t("wa.nombre", "Nombre")}: ${nombre}\n` +
+      `👥 ${t("wa.personas", "Personas")}: ${personas}\n` +
+      `📅 ${t("wa.fecha", "Fecha")}: ${fechaFormateada}\n` +
+      `⏰ ${t("wa.hora", "Hora preferida")}: ${hora}\n` +
+      `📱 ${t("wa.telefono", "Teléfono de contacto")}: ${telefono}\n` +
+      `💬 ${t("wa.mensaje", "Mensaje")}: ${mensaje}\n` +
       `──────────────────────────\n` +
-      `¿Tienen disponibilidad para ese horario? Quedo atento/a a su confirmación manual. ¡Muchas gracias!`;
+      `${t("wa.cierre", "¿Tienen disponibilidad para ese horario? Quedo atento/a a su confirmación manual. ¡Muchas gracias!")}`;
 
     const waNumero = (typeof CUPAL_CONFIG !== "undefined" && CUPAL_CONFIG.whatsappNumero) 
       ? CUPAL_CONFIG.whatsappNumero 
@@ -422,7 +456,7 @@ function initReservationForm() {
     const url = `https://wa.me/${waNumero}?text=${encodeURIComponent(textoWhatsApp)}`;
 
     // Mostrar feedback claro de redirección
-    showFeedback("¡Generando tu mensaje! Abriendo WhatsApp para enviar la consulta directamente a CUPAL...", "success");
+    showFeedback(t("form.exito", "¡Generando tu mensaje! Abriendo WhatsApp para enviar la consulta directamente a CUPAL..."), "success");
 
     setTimeout(() => {
       window.open(url, "_blank");
@@ -485,7 +519,7 @@ function initCardReveals() {
     });
   }, observerOptions);
 
-  document.querySelectorAll(".menu-card.reveal:not(.revealed), .gallery-item.reveal:not(.revealed)").forEach(el => {
+  document.querySelectorAll(".menu-card.reveal:not(.revealed), .gallery-item.reveal:not(.revealed), .tourism-card.reveal:not(.revealed)").forEach(el => {
     observer.observe(el);
   });
 }

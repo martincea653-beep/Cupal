@@ -11,7 +11,7 @@
 const CUPAL_CONFIG = {
   // Información básica
   nombre: "CUPAL",
-  subtitulo: "Restaurante",
+  subtitulo: "Restaurant",
   eslogan: "Un lugar para disfrutar en Curarrehue",
   
   // Ubicación

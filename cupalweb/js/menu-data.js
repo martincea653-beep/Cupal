@@ -16,51 +16,122 @@
  * LOS MÁS VENDIDOS (lo que se muestra hoy en la web)
  * ===================================================
  * Cada producto: nombre, descripción y (opcional) imagen. Sin precio.
+ * Se muestran en este mismo orden.
  * Para agregar la foto de un plato, pon la ruta en 'imagen',
- * las fotos están en assets/img/menu/
+ * las fotos están en assets/img/menu/. Sin foto se muestra "Falta imagen".
  */
 const BEST_SELLERS = [
   {
     id: 1,
-    nombre: "Ñoquis Caseros",
-    descripcion: "Ñoquis caseros con un toque de nuez moscada y acompañados de salsa boloñesa o pesto (según disponibilidad). Incluye agregado a elección: arroz, papas fritas o ensalada.",
-    imagen: "assets/img/menu/noquis-caseros.jpg"
-  },
-  {
-    id: 2,
-    nombre: "Cazuela",
+    nombre: "Cazuela de Vacuno",
     descripcion: "Cazuela de vacuno. Incluye agregado a elección: arroz, papas fritas o ensalada.",
+    descripcion_en: "Traditional Chilean beef stew. Includes a side of your choice: rice, french fries or salad.",
+    descripcion_pt: "Ensopado chileno de carne bovina. Inclui acompanhamento à escolha: arroz, batatas fritas ou salada.",
     imagen: "assets/img/menu/cazuela.jpg"
   },
   {
+    id: 2,
+    nombre: "Ñoquis Caseros",
+    descripcion: "Ñoquis caseros con un toque de nuez moscada y acompañados de salsa boloñesa o pesto (según disponibilidad). Incluye agregado a elección: arroz, papas fritas o ensalada.",
+    descripcion_en: "Homemade gnocchi with a touch of nutmeg, served with bolognese or pesto sauce (subject to availability). Includes a side of your choice: rice, french fries or salad.",
+    descripcion_pt: "Nhoque caseiro com um toque de noz-moscada, acompanhado de molho bolonhesa ou pesto (conforme disponibilidade). Inclui acompanhamento à escolha: arroz, batatas fritas ou salada.",
+    imagen: "assets/img/menu/noquis-caseros.jpg"
+  },
+  {
     id: 3,
-    nombre: "Carne al Jugo",
-    descripcion: "Trozos tiernos de carne de res cocidos lentamente en un sabroso caldo de vino tinto con hierbas aromáticas. Incluye agregado a elección: arroz, papas fritas o ensalada.",
-    imagen: "assets/img/menu/carne-al-jugo.jpg"
+    nombre: "Bistec a lo Pobre",
+    descripcion: "Base de cebolla caramelizada y dos huevos fritos. Incluye agregado a elección: arroz, papas fritas o ensalada.",
+    descripcion_en: "Served on caramelized onions with two fried eggs. Includes a side of your choice: rice, french fries or salad.",
+    descripcion_pt: "Sobre cebola caramelizada e dois ovos fritos. Inclui acompanhamento à escolha: arroz, batatas fritas ou salada.",
+    imagen: "assets/img/menu/bistec-a-lo-pobre.jpg"
   },
   {
     id: 4,
-    nombre: "Pizza Napolitana",
-    descripcion: "Base de salsa casera de tomates, queso mozzarella, jamón cocido, tomates en rodajas, perejil picado y ajo fresco.",
-    imagen: "assets/img/menu/pizza-napolitana.jpg"
-  },
-  {
-    id: 5,
-    nombre: "Pizza Pollo y Champiñón",
-    descripcion: "Base de salsa casera de tomate, queso mozzarella, trozos de pollo salteado, láminas de champiñón, choclo y orégano.",
-    imagen: "assets/img/menu/pizza-pollo-champinon.jpg"
+    nombre: "Milanesa Napolitana",
+    descripcion: "Vacuno o pollo. Salsa de tomate casera, tiras de jamón cocido, queso fundido y orégano. Incluye agregado a elección: arroz, papas fritas o ensalada.",
+    descripcion_en: "Beef or chicken. Homemade tomato sauce, strips of cooked ham, melted cheese and oregano. Includes a side of your choice: rice, french fries or salad.",
+    descripcion_pt: "Carne bovina ou frango. Molho de tomate caseiro, tiras de presunto cozido, queijo derretido e orégano. Inclui acompanhamento à escolha: arroz, batatas fritas ou salada.",
+    imagen: "assets/img/menu/milanesa-napolitana.jpg"
   },
   {
     id: 6,
-    nombre: "Gin Tonic Berries",
-    descripcion: "Gin tonic con frambuesa y arándanos.",
-    imagen: "assets/img/menu/gin-tonic-berries.jpg"
+    nombre: "Carne al Jugo",
+    descripcion: "Trozos tiernos de carne de res cocidos lentamente en un sabroso caldo de vino tinto con hierbas aromáticas. Incluye agregado a elección: arroz, papas fritas o ensalada.",
+    descripcion_en: "Tender pieces of beef slow-cooked in a flavorful red wine broth with aromatic herbs. Includes a side of your choice: rice, french fries or salad.",
+    descripcion_pt: "Pedaços macios de carne bovina cozidos lentamente em um saboroso caldo de vinho tinto com ervas aromáticas. Inclui acompanhamento à escolha: arroz, batatas fritas ou salada.",
+    imagen: "assets/img/menu/carne-al-jugo.jpg"
   },
   {
     id: 7,
+    nombre: "Pizza Pollo y Champiñón",
+    descripcion: "Base de salsa casera de tomate, queso mozzarella, trozos de pollo salteado, láminas de champiñón, choclo y orégano.",
+    descripcion_en: "Homemade tomato sauce base, mozzarella cheese, sautéed chicken pieces, sliced mushrooms, sweet corn and oregano.",
+    descripcion_pt: "Base de molho de tomate caseiro, queijo muçarela, pedaços de frango salteado, fatias de champignon, milho e orégano.",
+    imagen: "assets/img/menu/pizza-pollo-champinon.jpg"
+  },
+  {
+    id: 8,
+    nombre: "Pizza Napolitana",
+    descripcion: "Base de salsa casera de tomates, queso mozzarella, jamón cocido, tomates en rodajas, perejil picado y ajo fresco.",
+    descripcion_en: "Homemade tomato sauce base, mozzarella cheese, cooked ham, sliced tomatoes, chopped parsley and fresh garlic.",
+    descripcion_pt: "Base de molho de tomate caseiro, queijo muçarela, presunto cozido, tomates em rodelas, salsinha picada e alho fresco.",
+    imagen: "assets/img/menu/pizza-napolitana.jpg"
+  },
+  {
+    id: 9,
+    nombre: "Empanadas",
+    descripcion: "Empanada frita de queso (1 unidad) o de carne (1 unidad cóctel).",
+    descripcion_en: "Fried cheese empanada (1 piece) or beef empanada (1 cocktail-size piece).",
+    descripcion_pt: "Empanada frita de queijo (1 unidade) ou de carne (1 unidade coquetel).",
+    imagen: "assets/img/menu/empanadas.jpg"
+  },
+  {
+    id: 10,
     nombre: "Sándwich Clásico",
     descripcion: "Tomate, lechuga, palta, queso fundido y mayonesa. Escoge: Burger Casera, Churrasco u Hamburguesa de Garbanzo. Incluye papas fritas.",
+    descripcion_en: "Tomato, lettuce, avocado, melted cheese and mayonnaise. Choose: homemade burger, churrasco (thin-sliced beef) or chickpea burger. Includes french fries.",
+    descripcion_pt: "Tomate, alface, abacate, queijo derretido e maionese. Escolha: hambúrguer caseiro, churrasco (bife fino) ou hambúrguer de grão-de-bico. Inclui batatas fritas.",
     imagen: "assets/img/menu/sandwich-clasico.jpg"
+  },
+  {
+    id: 11,
+    nombre: "Papas Cupal",
+    descripcion: "Papas fritas, queso fundido y salsa Florencia (de autor: yogurt natural, ciboulette y zumo de limón).",
+    descripcion_en: "French fries, melted cheese and Florencia sauce (house recipe: plain yogurt, chives and lemon juice).",
+    descripcion_pt: "Batatas fritas, queijo derretido e molho Florencia (receita da casa: iogurte natural, cebolinha e suco de limão).",
+    imagen: "assets/img/menu/papas-cupal.jpg"
+  },
+  {
+    id: 12,
+    nombre: "Crema del Día",
+    descripcion: "Falta descripción",
+    descripcion_en: "Description missing",
+    descripcion_pt: "Falta descrição",
+    imagen: "assets/img/menu/crema-del-dia.jpg"
+  },
+  {
+    id: 13,
+    nombre: "Sour de Calafate",
+    descripcion: "Falta descripción",
+    descripcion_en: "Description missing",
+    descripcion_pt: "Falta descrição",
+    imagen: "assets/img/menu/sour-de-calafate.jpg"
+  },
+  {
+    id: 14,
+    nombre: "Gin Tonic Berries",
+    descripcion: "Gin tonic con frambuesa y arándanos.",
+    descripcion_en: "Gin and tonic with raspberries and blueberries.",
+    descripcion_pt: "Gin tônica com framboesa e mirtilos.",
+    imagen: "assets/img/menu/gin-tonic-berries.jpg"
+  },
+  {
+    id: 15,
+    nombre: "Cervezas Artesanales",
+    descripcion: "Schop de cerveza artesanal (500 ml o 300 ml) y botellas de 500 ml de La Sepultura (My Own Summer, Blonde) y Puesco (NEIPA, Porter).",
+    descripcion_en: "Craft beer on tap (500 ml or 300 ml) and 500 ml bottles from La Sepultura (My Own Summer, Blonde) and Puesco (NEIPA, Porter).",
+    descripcion_pt: "Chope de cerveja artesanal (500 ml ou 300 ml) e garrafas de 500 ml da La Sepultura (My Own Summer, Blonde) e Puesco (NEIPA, Porter).",
+    imagen: "assets/img/menu/cervezas-artesanales.jpg"
   }
 ];
 
