@@ -2019,7 +2019,7 @@ textarea.form-control {
 
 .info-box-card {
   position: relative;
-  flex: 1;
+  flex: 1 0 auto; /* crece para igualar, pero nunca se encoge bajo su contenido */
   display: flex;
   gap: 18px;
   padding: 26px;
