@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page.cocina">CUPAL</title>
+
+  <!-- SEO & Metadatos Principales -->
+  <meta name="description" content="CUPAL: Restaurant en Curarrehue, Región de La Araucanía. Buena gastronomía, pizzas caseras, cervezas artesanales y ambiente acogedor en el sur de Chile." data-i18n-attr="content|meta.description" />
+  <meta name="keywords" content="CUPAL, restaurant Curarrehue, where to eat Curarrehue, chilena food Araucanía, pizzas Curarrehue, cafe Curarrehue, craft beer Curarrehue" data-i18n-attr="content|meta.keywords" />
+  <meta name="author" content="CUPAL Restaurant" />
+  <meta name="theme-color" content="#110f0d" />
+  <link rel="canonical" href="https://cupal.netlify.app/cocina.html" />
+  <link rel="alternate" hreflang="es" href="https://cupal.netlify.app/cocina.html" />
+  <link rel="alternate" hreflang="en" href="https://cupal.netlify.app/cocina.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="https://cupal.netlify.app/cocina.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="https://cupal.netlify.app/cocina.html" />
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:title" content="CUPAL | Restaurant en Curarrehue, Araucanía" data-i18n-attr="content|og.title" />
+  <meta property="og:description" data-i18n-attr="content|og.description" content="Ven a disfrutar de una buena experiencia gastronómica en un ambiente acogedor. Platos caseros, pizzas, sándwiches y cervezas en Curarrehue." />
+  <meta property="og:image" content="assets/img/cupal-logo.jpg" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:site_name" content="CUPAL" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CUPAL | Restaurant en Curarrehue" data-i18n-attr="content|twitter.title" />
+  <meta name="twitter:description" data-i18n-attr="content|twitter.description" content="Un lugar para disfrutar en Curarrehue, Región de La Araucanía. Gastronomía y ambiente acogedor." />
+  <meta name="twitter:image" content="assets/img/cupal-logo.jpg" />
+
+  <!-- Favicon oficial con el logo de CUPAL -->
+  <link rel="icon" type="image/jpeg" href="assets/img/cupal-logo.jpg" />
+  <link rel="apple-touch-icon" href="assets/img/cupal-logo.jpg" />
+
+  <!-- Google Fonts: Fraunces (títulos) + Manrope (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Estilos CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.css" />
+  <link rel="stylesheet" href="css/styles.css?v=12" />
+
+  <!-- Datos Estructurados Schema.org para Restaurant -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "CUPAL",
+    "image": "assets/img/cupal-logo.jpg",
+    "description": "Restaurant en Curarrehue, Región de La Araucanía, Chile.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Curarrehue",
+      "addressRegion": "Región de La Araucanía",
+      "addressCountry": "CL"
+    },
+    "servesCuisine": ["Chilena", "Pizzas", "Cervezas artesanales"],
+    "priceRange": "$$",
+    "telephone": "+56900000000",
+    "url": "https://cupal.netlify.app/"
+  }
+  </script>
+</head>
+<body class="subpage">
+
+  <!-- ==========================================================================
+       BARRA DE NAVEGACIÓN (NAVBAR)
+       ========================================================================== -->
+  <header class="cupal-navbar">
+    <div class="container navbar-container">
+      <!-- Logotipo oficial y nombre -->
+      <a href="index.html" class="navbar-brand" aria-label="CUPAL Inicio">
+        <img src="assets/img/cupal-logo.jpg" alt="Logotipo oficial CUPAL Restaurant" class="brand-logo-img" />
+        <div class="brand-text">
+          <span class="brand-title" data-config="nombre">CUPAL</span>
+          <span class="brand-subtitle" data-config="subtitulo">Restaurant</span>
+        </div>
+      </a>
+
+      <!-- Selector de idiomas -->
+      <div class="navbar-language" aria-label="Seleccionar idioma" id="selector-idiomas">
+        <button id="btn-idioma-actual" class="nav-link" type="button" aria-label="Cambiar idioma" data-i18n-attr="aria-label|lang.aria" aria-haspopup="true" aria-expanded="false">
+          <span id="btn-idioma-actual-content">🇨🇱 Español</span>
+        </button>
+        <div id="opciones-idiomas" class="idioma-options" role="menu" aria-label="Seleccionar idioma">
+          <a href="#" class="idioma-option" data-lang="es" role="menuitem" aria-label="Español">🇨🇱 Español</a>
+          <a href="#" class="idioma-option" data-lang="en" role="menuitem" aria-label="English">🇺🇸 English</a>
+          <a href="#" class="idioma-option" data-lang="pt" role="menuitem" aria-label="Português">🇧🇷 Português</a>
+        </div>
+      </div>
+
+      <!-- Menú de enlaces principales -->
+      <nav id="navbar-menu" class="navbar-menu" aria-label="Menú principal">
+        <a href="index.html" class="nav-link" data-i18n="nav.inicio">Inicio</a>
+        <a href="nosotros.html" class="nav-link" data-i18n="nav.nosotros">Nosotros</a>
+        <a href="cocina.html" class="nav-link" data-i18n="nav.cocina">Nuestra cocina</a>
+        <a href="alojamientos.html" class="nav-link" data-i18n="nav.alojamientos">Alojamientos</a>
+        <a href="atracciones.html" class="nav-link" data-i18n="nav.atracciones">Atracciones turísticas</a>
+        <a href="traslados.html" class="nav-link" data-i18n="nav.traslados">Traslados</a>
+      </nav>
+
+      <!-- Botón de acción destacado & Menú hamburguesa móvil -->
+      <div class="navbar-actions">
+        <a href="index.html#reservas" class="btn btn-primary btn-sm">
+          <i class="fas fa-calendar-check"></i> <span data-i18n="nav.reservar">Consultar o reservar</span>
+        </a>
+        <button id="mobile-menu-toggle" class="hamburger-btn" aria-label="Abrir menú de navegación" data-i18n-attr="aria-label|nav.menuaria" aria-expanded="false" aria-controls="navbar-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <section id="cocina" class="about-section">
+    <div class="about-glow" aria-hidden="true"></div>
+    <div class="container">
+
+      <div class="about-card-customizable reveal">
+        <span class="about-badge-edit"><i class="fas fa-utensils"></i> <span data-i18n="cocina.tag">Nuestra cocina</span></span>
+        <h1 class="section-title about-title" data-i18n="cocina.titulo">Cocina chilena y de recolección</h1>
+      </div>
+
+      <div class="about-grid about-grid--even">
+        <div class="about-card-customizable reveal">
+          <h2 class="cocina-subtitle" data-i18n="cocina.trad.titulo">Cocina tradicional chilena</h2>
+          <div class="about-story">
+            <p class="welcome-text" data-i18n="cocina.trad1">Nuestra cocina se enfoca en la riqueza de la gastronomía tradicional chilena y el alma culinaria del sur de Chile. Cada plato nace de recetas de antaño, elaboradas con dedicación, cariño y productos frescos de temporada que honran el territorio de La Araucanía y nuestra hermosa comuna de Curarrehue.</p>
+            <p class="welcome-text" data-i18n="cocina.trad2">Desde preparaciones caseras que reconfortan hasta acompañamientos artesanales de nuestra cocina y productores locales, buscamos rescatar los aromas y texturas de siempre. Queremos que cada plato sea un encuentro con nuestras raíces, ofreciendo una mesa generosa, con identidad y llena de sabor, ideal para disfrutar en familia y sentirse en el extraordinario entorno del Sur de Chile.</p>
+          </div>
+        </div>
+        <div class="about-card-customizable reveal">
+          <h2 class="cocina-subtitle" data-i18n="cocina.rec.titulo">Cocina de recolección</h2>
+          <div class="about-story">
+            <p class="welcome-text" data-i18n="cocina.rec1">En CUPAL llevamos el territorio directamente a la mesa. Nuestra cocina de recolección nace del profundo respeto por los ciclos de la naturaleza y el bosque nativo. Salimos a recorrer los campos o trabajamos codo a codo con recolectores locales de Curarrehue para rescatar en cada temporada lo mejor que la tierra nos regala de forma silvestre: hongos, frutos e insumos únicos del sur de Chile.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-meaning reveal">
+        <span class="about-meaning-mark" aria-hidden="true"><i class="fas fa-leaf"></i></span>
+        <p class="about-meaning-text" data-i18n="cocina.texto2">Cada ingrediente cuenta una historia y se transforma en preparaciones frescas y auténticas, ofreciéndote un sabor genuino que solo nuestra cordillera puede entregar.</p>
+      </div>
+
+      <h2 class="cocina-subtitle reveal" style="margin-top: clamp(50px, 6vw, 80px);" data-i18n="cocina.ing.titulo">Ingredientes de recolección</h2>
+      <div class="about-pillars about-pillars--2" style="margin-top: 24px;">
+        <div class="pillar-item">
+          <div class="pillar-icon"><i class="fas fa-cloud"></i></div>
+          <div>
+            <h4 data-i18n="cocina.p1">Digüeñes</h4>
+            <p data-i18n="cocina.p1d">El digüeñe (<em>Cyttaria espinosae</em>) es un hongo silvestre comestible nativo que crece de forma parasitaria en las ramas de los robles o hualles. Se recolecta a mano entre septiembre y octubre. En gastronomía destaca por su textura esponjosa y sabor suave, resaltando fresco en ensaladas, pebres y empanadas.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon"><i class="fas fa-leaf"></i></div>
+          <div>
+            <h4 data-i18n="cocina.p2">Nalca</h4>
+            <p data-i18n="cocina.p2d">La nalca (<em>Gunnera tinctoria</em>) es una planta nativa gigante cuyo tallo comestible (pecíolo) destaca por su sabor ácido y refrescante. Crece silvestre en zonas húmedas, quebradas y orillas de cursos de agua, recolectándose principalmente entre septiembre y noviembre. En gastronomía destaca por su textura fibrosa y frescor ácido debido a su alto contenido acuoso, usada cruda en ensaladas, pebres y jugos.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon"><i class="fas fa-tree"></i></div>
+          <div>
+            <h4 data-i18n="cocina.p3">Changle</h4>
+            <p data-i18n="cocina.p3d">El changle (<em>Ramaria flava</em>) es un hongo silvestre comestible, reconocido por su forma ramificada tipo coral y tonos amarillos. Crece bajo la hojarasca húmeda de los bosques nativos de hualles, robles y coihues, recolectándose principalmente entre abril y mayo. En gastronomía destaca por su textura carnosa y sabor terroso, sobresaliendo en empanadas, guisos, salteados, caldillos, sopas y como un sabroso acompañamiento para carnes.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon"><i class="fas fa-seedling"></i></div>
+          <div>
+            <h4 data-i18n="cocina.p4">Murta</h4>
+            <p data-i18n="cocina.p4d">La murta o murtilla (<em>Ugni molinae</em>) es un pequeño fruto silvestre comestible nativo, reconocido por su intenso aroma dulce y color rojizo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="text-align:center; margin-top: 48px;">
+        <a href="#" class="btn btn-primary" data-config-href="whatsappUrl" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-whatsapp"></i> <span data-i18n="cocina.btn">Consultar por WhatsApp</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       PIE DE PÁGINA (FOOTER)
+       ========================================================================== -->
+  <footer class="cupal-footer">
+    <div class="container">
+      <div class="footer-top">
+        <!-- Columna Marca & Logo -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo-link" aria-label="CUPAL Inicio">
+            <img src="assets/img/cupal-logo.jpg" alt="Logotipo oficial CUPAL" class="footer-logo-img" />
+            <div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #fff;">CUPAL</h3>
+              <span style="font-size: 0.75rem; color: var(--color-primary-light); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Restaurant</span>
+            </div>
+          </a>
+          <p class="footer-desc" data-i18n="footer.desc">
+            Tu punto de encuentro en Curarrehue, Región de La Araucanía. Platos caseros, pizzas, café y las mejores cervezas en un ambiente cálido.
+          </p>
+        </div>
+
+        <!-- Columna Navegación Rápida -->
+        <div class="footer-col">
+          <h4 data-i18n="footer.nav">Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="common.inicio">Inicio</a></li>
+            <li><a href="index.html#mas-vendidos" data-i18n="footer.l.masvendidos">Los más vendidos</a></li>
+            <li><a href="alojamientos.html" data-i18n="footer.l.turismo">Turismo y alojamiento</a></li>
+            <li><a href="nosotros.html" data-i18n="about.titulo">Nuestra Historia CUPAL</a></li>
+            <li><a href="index.html#reservas" data-i18n="footer.l.reservas">Reservas y consultas</a></li>
+            <li><a href="index.html#contacto" data-i18n="footer.l.ubicacion">Ubicación y horarios</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna Carta -->
+        <div class="footer-col">
+          <h4 data-i18n="footer.propuesta">Nuestra Propuesta</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#mas-vendidos" data-i18n="footer.l.masvendidos">Los más vendidos</a></li>
+            <li><a href="index.html#reservas" data-i18n="footer.l.reservar">Reservar mesa</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna Contacto & Ubicación -->
+        <div class="footer-col">
+          <h4 data-i18n="footer.contacto">Ubicación & Contacto</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span data-i18n="footer.direccion">Curarrehue, Región de La Araucanía, Chile</span>
+            </li>
+            <li>
+              <i class="fab fa-whatsapp"></i>
+              <span data-config="telefonoMostrar">+56 9 [Por confirmar]</span>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <span>restocupal@gmail.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copy">&copy; 2026 <strong>CUPAL Restaurant</strong>. Curarrehue, La Araucanía, Chile. Todos los derechos reservados.</p>
+        <p data-i18n="footer.creditos">Sitio web preparado para publicación en Netlify · Optimizado para alta velocidad y dispositivos móviles.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       BOTÓN FLOTANTE DE WHATSAPP (ACCESO RÁPIDO)
+       ========================================================================== -->
+  <a href="#" class="floating-whatsapp" data-config-href="whatsappUrl" target="_blank" rel="noopener noreferrer" aria-label="Hablar por WhatsApp con CUPAL" data-i18n-attr="aria-label|common.whatsapparia">
+    <span class="floating-whatsapp-tooltip" data-i18n="common.whatsapp">¿Consultas o reservas? Escríbenos</span>
+    <div class="floating-whatsapp-btn">
+      <i class="fab fa-whatsapp"></i>
+    </div>
+  </a>
+
+  <!-- GSAP (animaciones) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <!-- Lenis (scroll suave) -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+
+  <!-- Scripts de configuración y funcionalidad -->
+  <script src="js/config.js?v=2"></script>
+  <script src="js/i18n.js?v=6"></script>
+  <script src="js/menu-data.js?v=4"></script>
+  <script src="js/turismo-data.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
+  <script src="js/effects.js?v=2"></script>
+</body>
+</html>
