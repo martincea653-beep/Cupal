@@ -92,8 +92,7 @@ function initHeroIntro() {
     .from(".hero-location-pill", { y: 20, opacity: 0, duration: 1 }, 0.45)
     .from(words, { y: 60, opacity: 0, filter: "blur(14px)", duration: 1.4, stagger: 0.08 }, 0.55)
     .from(".hero-subtitle", { y: 24, opacity: 0, duration: 1.2 }, 0.95)
-    .from(".hero-buttons .btn", { y: 30, opacity: 0, duration: 1, stagger: 0.1 }, 1.1)
-    .from(".hero-highlight-item", { y: 20, opacity: 0, duration: 0.9, stagger: 0.06 }, 1.3);
+    .from(".hero-buttons .btn", { y: 30, opacity: 0, duration: 1, stagger: 0.1 }, 1.1);
 }
 
 /* La foto de portada se desplaza más lento y el contenido se aleja al bajar */
