@@ -35,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollAnimations();
   initDateConstraints();
   initSmoothScroll();
+  initPetCarousel();
 
   // Re-renderizar contenido dinámico cuando cambie el idioma (se registra antes de initI18n
   // para que también se aplique el idioma guardado al cargar la página)
@@ -521,5 +522,17 @@ function initCardReveals() {
 
   document.querySelectorAll(".menu-card.reveal:not(.revealed), .gallery-item.reveal:not(.revealed), .tourism-card.reveal:not(.revealed)").forEach(el => {
     observer.observe(el);
+  });
+}
+
+// Flechas del carrusel pet friendly: avanzan ~una pantalla del carrusel
+function initPetCarousel() {
+  document.querySelectorAll(".pet-carousel").forEach(carousel => {
+    const track = carousel.querySelector(".pet-carousel-track");
+    carousel.querySelectorAll(".pet-carousel-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        track.scrollBy({ left: Number(btn.dataset.dir) * track.clientWidth * 0.8, behavior: "smooth" });
+      });
+    });
   });
 }

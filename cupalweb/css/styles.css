@@ -773,7 +773,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* El primer botón (la carta) es el principal; los otros dos, de cristal */
-.hero-buttons .btn-primary:not(:first-child) {
+.hero-buttons .btn-primary:nth-child(n+3) {
   background: rgba(255, 255, 255, 0.08);
   color: var(--color-text-main);
   border-color: rgba(255, 255, 255, 0.22);
@@ -782,7 +782,7 @@ h1, h2, h3, h4, h5, h6 {
   -webkit-backdrop-filter: blur(10px);
 }
 
-.hero-buttons .btn-primary:not(:first-child):hover {
+.hero-buttons .btn-primary:nth-child(n+3):hover {
   background: var(--color-cream);
   color: var(--color-ink);
   border-color: var(--color-cream);
@@ -965,6 +965,75 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* 8. LOS MÁS VENDIDOS */
+/* PET FRIENDLY: carrusel con scroll-snap (sin librerías) */
+.petfriendly-section {
+  position: relative;
+  padding: var(--section-pad) 0;
+  background:
+    radial-gradient(ellipse 50% 40% at 15% 20%, rgba(240, 167, 66, 0.08), transparent 70%),
+    var(--color-bg-base);
+}
+
+.petfriendly-section .text-center {
+  margin-bottom: 56px;
+}
+
+.pet-carousel {
+  position: relative;
+}
+
+.pet-carousel-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+
+.pet-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.pet-carousel-track img {
+  flex: 0 0 auto;
+  width: clamp(240px, 28vw, 340px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  scroll-snap-align: start;
+}
+
+.pet-carousel-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--color-ink);
+  background: var(--color-cream);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
+  transform: translateY(-50%);
+  transition: transform 0.2s ease;
+}
+
+.pet-carousel-btn:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.pet-carousel-btn--prev { left: 12px; }
+.pet-carousel-btn--next { right: 12px; }
+
+@media (max-width: 600px) {
+  .pet-carousel-track img { width: 78vw; }
+  .pet-carousel-btn { width: 40px; height: 40px; }
+}
+
 .menu-section {
   position: relative;
   padding: var(--section-pad) 0;
@@ -1747,6 +1816,21 @@ a.tourism-card {
   color: var(--color-ink);
   background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
   box-shadow: 0 12px 26px -10px var(--color-primary-glow);
+}
+
+/* Foto real del ingrediente en lugar de icono */
+.pillar-icon--foto {
+  width: 128px;
+  height: 128px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.pillar-icon--foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .pillar-item h4 {

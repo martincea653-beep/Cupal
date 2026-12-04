@@ -35,6 +35,15 @@ const TURISMO_ATRACTIVOS = [
     "imagen": "assets/img/turismo/02-biblioteca-publica-municipal-curarrehue.jpg"
   },
   {
+    "nombre": "Espacio Arte Ko Panqui - Centro de Exhibición y Residencia Artística",
+    "etiqueta": "Centro cultural",
+    "etiqueta_en": "Cultural center",
+    "etiqueta_pt": "Centro cultural",
+    "icono": "fas fa-palette",
+    "web": "https://espacioartekopanqui.cl/",
+    "imagen": "assets/img/turismo/espacio-arte-ko-panqui.jpg"
+  },
+  {
     "nombre": "Capilla San Francisco de Carén",
     "etiqueta": "Atractivo turístico",
     "etiqueta_en": "Tourist attraction",

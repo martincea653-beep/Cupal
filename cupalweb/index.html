@@ -44,7 +44,7 @@
 
   <!-- Estilos CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.css" />
-  <link rel="stylesheet" href="css/styles.css?v=13" />
+  <link rel="stylesheet" href="css/styles.css?v=16" />
 
   <!-- Datos Estructurados Schema.org para Restaurant -->
   <script type="application/ld+json">
@@ -152,8 +152,14 @@
 
         <!-- Botones de llamada a la acción -->
         <div class="hero-buttons hero-tourism-buttons">
+          <a href="cocina.html" class="btn btn-primary">
+            <i class="fas fa-utensils"></i> <span data-i18n="nav.cocina">Nuestra cocina</span>
+          </a>
           <a href="https://menu.fu.do/restobarycafeteriacupal/qr-menu" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
             <i class="fas fa-book-open"></i> <span data-i18n="hero.carta">Ver la carta</span>
+          </a>
+          <a href="traslados.html" class="btn btn-primary">
+            <i class="fas fa-car"></i> <span data-i18n="nav.traslados">Traslados</span>
           </a>
           <a href="atracciones.html" class="btn btn-primary">
             <i class="fas fa-mountain"></i> <span data-i18n="hero.atractivos">Atractivos turísticos</span>
@@ -233,6 +239,42 @@
         <a href="#reservas" class="btn btn-outline">
           <i class="fas fa-calendar-alt"></i> <span data-i18n="bestsellers.reservar">¿Te gustaría reservar una mesa?</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECCIÓN PET FRIENDLY (carrusel de fotos)
+       ========================================================================== -->
+  <section id="pet-friendly" class="petfriendly-section">
+    <div class="container">
+      <div class="text-center reveal">
+        <span class="section-tag"><i class="fas fa-paw"></i> <span data-i18n="pet.tag">Pet friendly</span></span>
+        <h2 class="section-title" data-i18n="pet.titulo">Tu mascota también es bienvenida</h2>
+        <p class="section-subtitle" data-i18n="pet.subtitulo">
+          En CUPAL somos pet friendly: ven a disfrutar con tu perro, aquí siempre hay un lugar para él.
+        </p>
+      </div>
+
+      <div class="pet-carousel reveal">
+        <button type="button" class="pet-carousel-btn pet-carousel-btn--prev" data-dir="-1" aria-label="Foto anterior" data-i18n-attr="aria-label|pet.prev"><i class="fas fa-chevron-left"></i></button>
+        <div class="pet-carousel-track">
+        <img src="assets/img/petfriendly/perro-06.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        <img src="assets/img/petfriendly/perro-12.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        <img src="assets/img/petfriendly/perro-05.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        <img src="assets/img/petfriendly/perro-07.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        <img src="assets/img/petfriendly/perro-02.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        <img src="assets/img/petfriendly/perro-01.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        <img src="assets/img/petfriendly/perro-03.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        <img src="assets/img/petfriendly/perro-04.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        <img src="assets/img/petfriendly/perro-08.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        <img src="assets/img/petfriendly/perro-09.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        <img src="assets/img/petfriendly/perro-10.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        <img src="assets/img/petfriendly/perro-11.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        <img src="assets/img/petfriendly/perro-13.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        <img src="assets/img/petfriendly/perro-14.jpg" alt="Perro disfrutando en CUPAL, restaurante pet friendly" data-i18n-attr="alt|pet.imgalt" loading="lazy" />
+        </div>
+        <button type="button" class="pet-carousel-btn pet-carousel-btn--next" data-dir="1" aria-label="Foto siguiente" data-i18n-attr="aria-label|pet.next"><i class="fas fa-chevron-right"></i></button>
       </div>
     </div>
   </section>
@@ -551,10 +593,10 @@
 
   <!-- Scripts de configuración y funcionalidad -->
   <script src="js/config.js?v=2"></script>
-  <script src="js/i18n.js?v=6"></script>
+  <script src="js/i18n.js?v=8"></script>
   <script src="js/menu-data.js?v=4"></script>
   <script src="js/turismo-data.js?v=4"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=6"></script>
   <script src="js/effects.js?v=3"></script>
 </body>
 </html>
